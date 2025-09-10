@@ -1,0 +1,35 @@
+package com.borham.chat_app
+
+import android.os.Bundle
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+
+class MainActivity : FlutterActivity() {
+    private val CHANNEL = "com.example.native/channel"
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "fetchData" -> {
+                    val data = fetchNativeData()
+                    if (data != null) {
+                        result.success(data)
+                    } else {
+                        result.error("DATA_UNAVAILABLE", "No data found", null)
+                    }
+                }
+                else -> {
+                    result.notImplemented()
+                }
+            }
+        }
+    }
+
+    private fun fetchNativeData(): String? {
+        // Simulate fetching some native data, e.g., a resource or system info
+        return "Hello from Native Kotlin!"
+    }
+}

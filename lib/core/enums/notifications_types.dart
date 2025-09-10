@@ -1,0 +1,4 @@
+enum NotificationsTypes{
+  newChatMessage,
+  none,
+}

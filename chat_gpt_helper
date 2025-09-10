@@ -1,0 +1,1 @@
+When the internet is lost: Firebase automatically attempts to reconnect and sync data once the connection is restored. Any changes made offline (if offline persistence is enabled) are synced to the server.
